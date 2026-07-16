@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "_JB9qRdz2yePiCOG78TX-"
+uri = "file://zyrox_discloud.zip"
+type = "unspecified"
+title = "ZyroX Bot — Discloud"
