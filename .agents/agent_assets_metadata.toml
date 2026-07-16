@@ -6,3 +6,9 @@ id = "_JB9qRdz2yePiCOG78TX-"
 uri = "file://zyrox_discloud.zip"
 type = "unspecified"
 title = "ZyroX Bot — Discloud"
+
+[[outputs]]
+id = "D4xLiiYo0RCihPP0QtU6L"
+uri = "file://zyrox_katabump.zip"
+type = "unspecified"
+title = "ZyroX Bot — KataBump"
