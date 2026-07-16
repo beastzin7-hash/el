@@ -1,45 +1,35 @@
-# [Project name]
+# ZyroX Discord Bot
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A feature-rich Discord bot (ZyroX / CodeX) with anti-nuke, moderation, automod, games, leveling, music, AI, giveaways, and much more.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- **Workflow:** `ZyroX Discord Bot` — runs `cd bot && python CodeX.py`
+- Required secret: `TOKEN` — Discord bot token (set as Replit Secret)
+- Optional secrets: `GOOGLE_API_KEY` (Gemini AI), `GROQ_API_KEY` (Groq AI)
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Python 3.11 + discord.py 2.x
+- SQLite via aiosqlite (local DB files: `bot/db/`)
+- MongoDB via motor/pymongo (optional, for some features)
+- Flask keep-alive server (disabled on Replit — not needed)
+- Wavelink for music (requires external Lavalink server)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
-
-## Architecture decisions
-
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- `bot/CodeX.py` — entry point
+- `bot/core/zyrox.py` — bot class (`zyrox(commands.AutoShardedBot)`)
+- `bot/cogs/` — all command and event cogs
+- `bot/config.yml` — bot configuration (prefix, AI model, presences, etc.)
+- `bot/utils/config.py` — reads `TOKEN` and other constants from env
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Music commands require an external Lavalink server — the default node (`lava-v4.ajieblogs.eu.org`) may be unreliable; this is non-fatal.
+- The Flask keep-alive (`keep_alive()`) is commented out — Replit workflows keep the process alive without it.
+- `sync_commands` / `sync_commands_debug` kwargs were removed from the bot constructor (not valid in discord.py 2.x).
 
-## Pointers
+## User preferences
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+_Populate as you build._

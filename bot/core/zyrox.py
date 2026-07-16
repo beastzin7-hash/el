@@ -36,8 +36,6 @@ class zyrox(commands.AutoShardedBot):
                          owner_ids=OWNER_IDS,
                          allowed_mentions=discord.AllowedMentions(
                              everyone=False, replied_user=False, roles=False),
-                         sync_commands_debug=True,
-                         sync_commands=True,
                          shard_count=1)
         self.status_index = 0
         self.status_list = []

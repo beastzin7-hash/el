@@ -295,13 +295,13 @@ def home():
     return f"Zyrox Development™ 2025"
 
 def run():
-    app.run(host='0.0.0.0', port=19346)
+    app.run(host='0.0.0.0', port=8080)
 
 def keep_alive():
     server = Thread(target=run)
     server.start()
 
-keep_alive()
+# keep_alive() — not needed on Replit (workflow keeps the process alive)
 
 # --- Main Bot Execution ---
 async def main():
