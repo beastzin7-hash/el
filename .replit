@@ -2,7 +2,11 @@ modules = ["nodejs-24", "python-3.11"]
 
 [deployment]
 router = "application"
-deploymentTarget = "autoscale"
+deploymentTarget = "vm"
+run = ["sh", "-c", "node --enable-source-maps artifacts/api-server/dist/index.mjs & cd bot && python CodeX.py"]
+
+[deployment.build]
+args = ["pnpm", "--filter", "@workspace/api-server", "run", "build"]
 
 [deployment.postBuild]
 args = ["pnpm", "store", "prune"]
