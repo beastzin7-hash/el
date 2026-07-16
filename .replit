@@ -25,11 +25,12 @@ name = "ZyroX Discord Bot"
 author = "agent"
 
 [workflows.workflow.metadata]
-outputType = "console"
+outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "cd bot && python CodeX.py"
+waitForPort = 3000
 
 [agent]
 stack = "PNPM_WORKSPACE"
